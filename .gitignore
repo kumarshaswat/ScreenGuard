@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.DS_Store
+.ipynb_checkpoints/
+
+# Model files: download during setup instead
+models/
+*.pt
+*.pth
+*.bin
+*.safetensors

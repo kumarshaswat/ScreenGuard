@@ -1,0 +1,9 @@
+numpy
+opencv-python-headless
+streamlit
+
+# Uncomment when your task starts using it (these are large):
+# easyocr
+# spacy
+# transformers
+# torch
