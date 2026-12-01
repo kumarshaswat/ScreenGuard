@@ -1,0 +1,61 @@
+{
+  "image": "sahas_h02.png",
+  "type": "chat",
+  "regions": [
+    {
+      "text": "Olivia Bennett",
+      "box": [
+        28,
+        86,
+        165,
+        102
+      ],
+      "category": "name",
+      "label": "sensitive"
+    },
+    {
+      "text": "+1 972-555-0119",
+      "box": [
+        212,
+        124,
+        379,
+        139
+      ],
+      "category": "phone",
+      "label": "sensitive"
+    },
+    {
+      "text": "4471",
+      "box": [
+        257,
+        161,
+        306,
+        176
+      ],
+      "category": "access_code",
+      "label": "sensitive"
+    },
+    {
+      "text": "Rahul Mehta",
+      "box": [
+        28,
+        197,
+        154,
+        213
+      ],
+      "category": "name",
+      "label": "sensitive"
+    },
+    {
+      "text": "rahul.mehta@fastmail.example",
+      "box": [
+        306,
+        234,
+        610,
+        255
+      ],
+      "category": "email",
+      "label": "sensitive"
+    }
+  ]
+}

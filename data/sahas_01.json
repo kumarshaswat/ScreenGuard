@@ -1,0 +1,50 @@
+{
+  "image": "sahas_01.png",
+  "type": "terminal",
+  "regions": [
+    {
+      "text": "AKIAIOSF...",
+      "box": [
+        353,
+        86,
+        594,
+        101
+      ],
+      "category": "aws_access_key",
+      "label": "sensitive"
+    },
+    {
+      "text": "wJalrXUt...",
+      "box": [
+        401,
+        120,
+        883,
+        136
+      ],
+      "category": "aws_secret_key",
+      "label": "sensitive"
+    },
+    {
+      "text": "10.0.4.17",
+      "box": [
+        184,
+        222,
+        292,
+        237
+      ],
+      "category": "ip_address",
+      "label": "potentially_sensitive"
+    },
+    {
+      "text": "10.0.4.17",
+      "box": [
+        112,
+        256,
+        220,
+        271
+      ],
+      "category": "ip_address",
+      "label": "potentially_sensitive"
+    }
+  ]
+}

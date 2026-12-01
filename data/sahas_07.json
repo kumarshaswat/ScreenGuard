@@ -1,0 +1,50 @@
+{
+  "image": "sahas_07.png",
+  "type": "logs",
+  "regions": [
+    {
+      "text": "192.168.1.24",
+      "box": [
+        256,
+        86,
+        401,
+        101
+      ],
+      "category": "ip_address",
+      "label": "potentially_sensitive"
+    },
+    {
+      "text": "sam.rivera@company.io",
+      "box": [
+        160,
+        120,
+        413,
+        139
+      ],
+      "category": "email",
+      "label": "sensitive"
+    },
+    {
+      "text": "eyJhbGci...",
+      "box": [
+        365,
+        154,
+        1160,
+        173
+      ],
+      "category": "jwt",
+      "label": "sensitive"
+    },
+    {
+      "text": "xoxb-075...",
+      "box": [
+        341,
+        222,
+        1004,
+        241
+      ],
+      "category": "slack_token",
+      "label": "sensitive"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "image": "sahas_h01.png",
+  "type": "terminal",
+  "regions": [
+    {
+      "text": "172.20.8.3",
+      "box": [
+        160,
+        86,
+        262,
+        97
+      ],
+      "category": "ip_address",
+      "label": "potentially_sensitive"
+    },
+    {
+      "text": "Gr4ph!te_77",
+      "box": [
+        517,
+        85,
+        629,
+        101
+      ],
+      "category": "password",
+      "label": "sensitive"
+    }
+  ]
+}

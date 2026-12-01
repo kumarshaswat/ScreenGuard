@@ -1,0 +1,28 @@
+{
+  "image": "sahas_h05.png",
+  "type": "yaml",
+  "regions": [
+    {
+      "text": "p0stgr3s-Local-99",
+      "box": [
+        297,
+        203,
+        481,
+        221
+      ],
+      "category": "password",
+      "label": "sensitive"
+    },
+    {
+      "text": "sk-proj-...",
+      "box": [
+        265,
+        234,
+        783,
+        251
+      ],
+      "category": "api_key",
+      "label": "sensitive"
+    }
+  ]
+}

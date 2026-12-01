@@ -1,0 +1,39 @@
+{
+  "image": "sahas_h04.png",
+  "type": "receipt",
+  "regions": [
+    {
+      "text": "Marcus Webb",
+      "box": [
+        280,
+        86,
+        412,
+        100
+      ],
+      "category": "name",
+      "label": "sensitive"
+    },
+    {
+      "text": "5555 5555 5555 4444",
+      "box": [
+        87,
+        150,
+        299,
+        164
+      ],
+      "category": "credit_card",
+      "label": "sensitive"
+    },
+    {
+      "text": "4518 Maple Avenue",
+      "box": [
+        109,
+        182,
+        300,
+        200
+      ],
+      "category": "address",
+      "label": "sensitive"
+    }
+  ]
+}
