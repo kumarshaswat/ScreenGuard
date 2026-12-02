@@ -1,0 +1,28 @@
+{
+  "image": "sahas_06.png",
+  "type": "code",
+  "regions": [
+    {
+      "text": "AIzafXfK...",
+      "box": [
+        256,
+        154,
+        726,
+        174
+      ],
+      "category": "api_key",
+      "label": "sensitive"
+    },
+    {
+      "text": "ghp_FjbD...",
+      "box": [
+        220,
+        188,
+        702,
+        208
+      ],
+      "category": "github_token",
+      "label": "sensitive"
+    }
+  ]
+}

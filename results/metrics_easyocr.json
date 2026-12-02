@@ -1,0 +1,203 @@
+{
+  "ocr_engine": "easyocr",
+  "images": 10,
+  "summary": {
+    "regex": {
+      "precision": 0.947,
+      "recall": 0.633,
+      "f1": 0.759,
+      "fully_redacted_rate": 0.533,
+      "false_positive_rate": 0.0,
+      "gt_regions": 30,
+      "findings": 19
+    },
+    "regex+ner": {
+      "precision": 0.839,
+      "recall": 0.9,
+      "f1": 0.868,
+      "fully_redacted_rate": 0.8,
+      "false_positive_rate": 0.033,
+      "gt_regions": 30,
+      "findings": 31
+    },
+    "regex+ner+classifier": {
+      "precision": 0.806,
+      "recall": 0.967,
+      "f1": 0.879,
+      "fully_redacted_rate": 0.867,
+      "false_positive_rate": 0.054,
+      "gt_regions": 30,
+      "findings": 36
+    }
+  },
+  "latency_seconds": {
+    "ocr": {
+      "mean": 9.144,
+      "median": 9.147
+    },
+    "regex": {
+      "mean": 0.0,
+      "median": 0.0
+    },
+    "ner": {
+      "mean": 0.008,
+      "median": 0.008
+    },
+    "classifier": {
+      "mean": 0.002,
+      "median": 0.002
+    },
+    "merge": {
+      "mean": 0.004,
+      "median": 0.004
+    },
+    "total": {
+      "mean": 9.158,
+      "median": 9.162
+    }
+  },
+  "recall_by_category": {
+    "address": "2/2",
+    "api_key": "1/2",
+    "aws_access_key": "1/1",
+    "aws_secret_key": "1/1",
+    "connection_string": "1/1",
+    "credit_card": "1/1",
+    "date_of_birth": "1/1",
+    "email": "4/4",
+    "github_token": "1/1",
+    "ip_address": "3/3",
+    "jwt": "1/1",
+    "name": "6/6",
+    "password": "2/2",
+    "phone": "2/2",
+    "slack_token": "1/1",
+    "ssn": "1/1"
+  },
+  "safe_images_with_any_finding": "0/3",
+  "per_image": [
+    {
+      "image": "sahas_01.png",
+      "type": "terminal",
+      "gt": 4,
+      "detected": 4,
+      "fully_redacted": 4,
+      "preds": 4,
+      "tp_preds": 3,
+      "missed": [],
+      "false_positives": [
+        "10.0.4.17"
+      ]
+    },
+    {
+      "image": "sahas_02.png",
+      "type": "env_file",
+      "gt": 3,
+      "detected": 3,
+      "fully_redacted": 2,
+      "preds": 4,
+      "tp_preds": 3,
+      "missed": [],
+      "false_positives": [
+        "ScreenGuard"
+      ]
+    },
+    {
+      "image": "sahas_03.png",
+      "type": "chat",
+      "gt": 5,
+      "detected": 5,
+      "fully_redacted": 5,
+      "preds": 5,
+      "tp_preds": 5,
+      "missed": [],
+      "false_positives": []
+    },
+    {
+      "image": "sahas_04.png",
+      "type": "email",
+      "gt": 6,
+      "detected": 6,
+      "fully_redacted": 5,
+      "preds": 8,
+      "tp_preds": 6,
+      "missed": [],
+      "false_positives": [
+        "Inbox",
+        "Mail"
+      ]
+    },
+    {
+      "image": "sahas_05.png",
+      "type": "form",
+      "gt": 6,
+      "detected": 6,
+      "fully_redacted": 6,
+      "preds": 6,
+      "tp_preds": 6,
+      "missed": [],
+      "false_positives": []
+    },
+    {
+      "image": "sahas_06.png",
+      "type": "code",
+      "gt": 2,
+      "detected": 1,
+      "fully_redacted": 1,
+      "preds": 5,
+      "tp_preds": 2,
+      "missed": [
+        "AIzafXfK..."
+      ],
+      "false_positives": [
+        "GITHUB  TOKEN",
+        "Client",
+        "token-GITHUB_TOKEN_"
+      ]
+    },
+    {
+      "image": "sahas_07.png",
+      "type": "logs",
+      "gt": 4,
+      "detected": 4,
+      "fully_redacted": 3,
+      "preds": 4,
+      "tp_preds": 4,
+      "missed": [],
+      "false_positives": []
+    },
+    {
+      "image": "sahas_08.png",
+      "type": "terminal_safe",
+      "gt": 0,
+      "detected": 0,
+      "fully_redacted": 0,
+      "preds": 0,
+      "tp_preds": 0,
+      "missed": [],
+      "false_positives": []
+    },
+    {
+      "image": "sahas_09.png",
+      "type": "doc_safe",
+      "gt": 0,
+      "detected": 0,
+      "fully_redacted": 0,
+      "preds": 0,
+      "tp_preds": 0,
+      "missed": [],
+      "false_positives": []
+    },
+    {
+      "image": "sahas_10.png",
+      "type": "code_safe",
+      "gt": 0,
+      "detected": 0,
+      "fully_redacted": 0,
+      "preds": 0,
+      "tp_preds": 0,
+      "missed": [],
+      "false_positives": []
+    }
+  ]
+}

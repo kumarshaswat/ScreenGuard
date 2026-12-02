@@ -1,0 +1,39 @@
+{
+  "image": "sahas_02.png",
+  "type": "env_file",
+  "regions": [
+    {
+      "text": "Sup3rS3cret!2026",
+      "box": [
+        172,
+        188,
+        365,
+        207
+      ],
+      "category": "password",
+      "label": "sensitive"
+    },
+    {
+      "text": "sk_live_...",
+      "box": [
+        244,
+        222,
+        630,
+        242
+      ],
+      "category": "api_key",
+      "label": "sensitive"
+    },
+    {
+      "text": "postgres://admin:hunter2@db.internal:5432/app",
+      "box": [
+        184,
+        256,
+        726,
+        275
+      ],
+      "category": "connection_string",
+      "label": "sensitive"
+    }
+  ]
+}

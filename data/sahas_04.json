@@ -1,0 +1,72 @@
+{
+  "image": "sahas_04.png",
+  "type": "email",
+  "regions": [
+    {
+      "text": "Jennifer Walsh",
+      "box": [
+        88,
+        86,
+        232,
+        105
+      ],
+      "category": "name",
+      "label": "sensitive"
+    },
+    {
+      "text": "jennifer.walsh@acmecorp.com",
+      "box": [
+        255,
+        86,
+        562,
+        105
+      ],
+      "category": "email",
+      "label": "sensitive"
+    },
+    {
+      "text": "billing@northwind-supply.com",
+      "box": [
+        62,
+        120,
+        363,
+        139
+      ],
+      "category": "email",
+      "label": "sensitive"
+    },
+    {
+      "text": "4111 1111 1111 1111",
+      "box": [
+        442,
+        222,
+        665,
+        237
+      ],
+      "category": "credit_card",
+      "label": "sensitive"
+    },
+    {
+      "text": "1200 Elm Street",
+      "box": [
+        165,
+        256,
+        327,
+        271
+      ],
+      "category": "address",
+      "label": "sensitive"
+    },
+    {
+      "text": "Jennifer Walsh",
+      "box": [
+        110,
+        290,
+        254,
+        309
+      ],
+      "category": "name",
+      "label": "sensitive"
+    }
+  ]
+}

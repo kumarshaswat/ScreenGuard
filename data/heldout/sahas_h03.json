@@ -1,0 +1,39 @@
+{
+  "image": "sahas_h03.png",
+  "type": "settings",
+  "regions": [
+    {
+      "text": "ghp_JaiX...",
+      "box": [
+        82,
+        146,
+        471,
+        163
+      ],
+      "category": "github_token",
+      "label": "sensitive"
+    },
+    {
+      "text": "Laura Chen",
+      "box": [
+        121,
+        176,
+        215,
+        189
+      ],
+      "category": "name",
+      "label": "sensitive"
+    },
+    {
+      "text": "whsec_ME...",
+      "box": [
+        151,
+        236,
+        533,
+        253
+      ],
+      "category": "api_key",
+      "label": "sensitive"
+    }
+  ]
+}

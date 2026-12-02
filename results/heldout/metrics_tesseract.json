@@ -1,0 +1,149 @@
+{
+  "ocr_engine": "tesseract",
+  "images": 6,
+  "summary": {
+    "regex": {
+      "precision": 1.0,
+      "recall": 0.6,
+      "f1": 0.75,
+      "fully_redacted_rate": 0.6,
+      "false_positive_rate": 0.0,
+      "gt_regions": 15,
+      "findings": 9
+    },
+    "regex+ner": {
+      "precision": 0.875,
+      "recall": 0.933,
+      "f1": 0.903,
+      "fully_redacted_rate": 0.933,
+      "false_positive_rate": 0.0,
+      "gt_regions": 15,
+      "findings": 16
+    },
+    "regex+ner+classifier": {
+      "precision": 0.778,
+      "recall": 0.933,
+      "f1": 0.848,
+      "fully_redacted_rate": 0.933,
+      "false_positive_rate": 0.056,
+      "gt_regions": 15,
+      "findings": 18
+    }
+  },
+  "latency_seconds": {
+    "ocr": {
+      "mean": 0.221,
+      "median": 0.231
+    },
+    "regex": {
+      "mean": 0.0,
+      "median": 0.0
+    },
+    "ner": {
+      "mean": 0.007,
+      "median": 0.007
+    },
+    "classifier": {
+      "mean": 0.002,
+      "median": 0.001
+    },
+    "merge": {
+      "mean": 0.002,
+      "median": 0.002
+    },
+    "total": {
+      "mean": 0.232,
+      "median": 0.242
+    }
+  },
+  "recall_by_category": {
+    "access_code": "0/1",
+    "address": "1/1",
+    "api_key": "2/2",
+    "credit_card": "1/1",
+    "email": "1/1",
+    "github_token": "1/1",
+    "ip_address": "1/1",
+    "name": "4/4",
+    "password": "2/2",
+    "phone": "1/1"
+  },
+  "safe_images_with_any_finding": "1/1",
+  "per_image": [
+    {
+      "image": "sahas_h01.png",
+      "type": "terminal",
+      "gt": 2,
+      "detected": 2,
+      "fully_redacted": 2,
+      "preds": 4,
+      "tp_preds": 2,
+      "missed": [],
+      "false_positives": [
+        "analytics=> SELECT count(*) FROM orders;",
+        "count"
+      ]
+    },
+    {
+      "image": "sahas_h02.png",
+      "type": "chat",
+      "gt": 5,
+      "detected": 4,
+      "fully_redacted": 4,
+      "preds": 4,
+      "tp_preds": 4,
+      "missed": [
+        "4471"
+      ],
+      "false_positives": []
+    },
+    {
+      "image": "sahas_h03.png",
+      "type": "settings",
+      "gt": 3,
+      "detected": 3,
+      "fully_redacted": 3,
+      "preds": 4,
+      "tp_preds": 3,
+      "missed": [],
+      "false_positives": [
+        "Token"
+      ]
+    },
+    {
+      "image": "sahas_h04.png",
+      "type": "receipt",
+      "gt": 3,
+      "detected": 3,
+      "fully_redacted": 3,
+      "preds": 3,
+      "tp_preds": 3,
+      "missed": [],
+      "false_positives": []
+    },
+    {
+      "image": "sahas_h05.png",
+      "type": "yaml",
+      "gt": 2,
+      "detected": 2,
+      "fully_redacted": 2,
+      "preds": 2,
+      "tp_preds": 2,
+      "missed": [],
+      "false_positives": []
+    },
+    {
+      "image": "sahas_h06.png",
+      "type": "doc_safe",
+      "gt": 0,
+      "detected": 0,
+      "fully_redacted": 0,
+      "preds": 1,
+      "tp_preds": 0,
+      "missed": [],
+      "false_positives": [
+        "Defenses"
+      ]
+    }
+  ]
+}

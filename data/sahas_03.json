@@ -1,0 +1,61 @@
+{
+  "image": "sahas_03.png",
+  "type": "chat",
+  "regions": [
+    {
+      "text": "Maria Gonzalez",
+      "box": [
+        28,
+        86,
+        181,
+        101
+      ],
+      "category": "name",
+      "label": "sensitive"
+    },
+    {
+      "text": "Kevin Patel",
+      "box": [
+        28,
+        154,
+        138,
+        169
+      ],
+      "category": "name",
+      "label": "sensitive"
+    },
+    {
+      "text": "Tr0ub4dor&3",
+      "box": [
+        448,
+        188,
+        579,
+        203
+      ],
+      "category": "password",
+      "label": "sensitive"
+    },
+    {
+      "text": "(469) 555-0182",
+      "box": [
+        180,
+        222,
+        336,
+        240
+      ],
+      "category": "phone",
+      "label": "sensitive"
+    },
+    {
+      "text": "Maria Gonzalez",
+      "box": [
+        28,
+        256,
+        181,
+        271
+      ],
+      "category": "name",
+      "label": "sensitive"
+    }
+  ]
+}

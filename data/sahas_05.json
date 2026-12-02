@@ -1,0 +1,72 @@
+{
+  "image": "sahas_05.png",
+  "type": "form",
+  "regions": [
+    {
+      "text": "Daniel Kim",
+      "box": [
+        147,
+        86,
+        255,
+        101
+      ],
+      "category": "name",
+      "label": "sensitive"
+    },
+    {
+      "text": "04/17/1991",
+      "box": [
+        175,
+        120,
+        290,
+        136
+      ],
+      "category": "date_of_birth",
+      "label": "sensitive"
+    },
+    {
+      "text": "123-45-6789",
+      "box": [
+        87,
+        154,
+        216,
+        169
+      ],
+      "category": "ssn",
+      "label": "sensitive"
+    },
+    {
+      "text": "dkim.home@examplemail.com",
+      "box": [
+        102,
+        188,
+        412,
+        207
+      ],
+      "category": "email",
+      "label": "sensitive"
+    },
+    {
+      "text": "214-555-0147",
+      "box": [
+        109,
+        222,
+        251,
+        237
+      ],
+      "category": "phone",
+      "label": "sensitive"
+    },
+    {
+      "text": "88 Willow Creek Drive",
+      "box": [
+        127,
+        256,
+        347,
+        271
+      ],
+      "category": "address",
+      "label": "sensitive"
+    }
+  ]
+}

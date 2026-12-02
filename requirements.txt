@@ -1,9 +1,12 @@
 numpy
 opencv-python-headless
-streamlit
+pillow
+streamlit>=1.50
+pytesseract          # also needs the Tesseract program, see README
+spacy>=3.7           # then: python -m spacy download en_core_web_sm
+scikit-learn
+joblib
 
-# Uncomment when your task starts using it (these are large):
+# Optional second OCR engine (large: pulls in PyTorch). Slower and less accurate on
+# our screenshots than Tesseract, but works without installing Tesseract.
 # easyocr
-# spacy
-# transformers
-# torch
