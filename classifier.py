@@ -26,8 +26,15 @@ from pathlib import Path
 from schema import Detection, OCRItem
 
 MODEL_PATH = Path(__file__).resolve().parent / "models" / "line_classifier.joblib"
+MIN_OCR_CONF = 0.4  # skip OCR junk from icons and photos
 LINE_THRESHOLD = 0.85  # min probability before the classifier flags a line
+PRICE = re.compile(r"\$\d[\d,]*\.\d\d\b|\d+%")
 TOKEN = re.compile(r"[A-Za-z0-9+/_\-.]{16,}={0,2}")
+
+
+# UUIDs and bare git/MD5/SHA hashes are identifiers. ponytail: a real hex key with no "key="
+# or similar before it is skipped too; the regexes catch it when it is labelled.
+NOT_SECRET = re.compile(r"[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}|[0-9a-fA-F]{32}|[0-9a-fA-F]{40}|[0-9a-fA-F]{64}")
 
 
 # ---------------------------------------------------------------- entropy
@@ -39,10 +46,12 @@ def shannon_entropy(s: str) -> float:
 def looks_random(tok: str) -> float:
     """0..1 score for how much a token looks like a generated secret."""
     t = tok.strip(".=-_")
+    if NOT_SECRET.fullmatch(t):
+        return 0.0
     if len(t) < 16 or "/" in t and t.count("/") > 3 or t.count(".") > 2:
         return 0.0  # paths, domains, dotted names
     classes = sum([any(c.islower() for c in t), any(c.isupper() for c in t), any(c.isdigit() for c in t)])
-    if classes < 2 or t.isalpha():
+    if classes < 2 or not any(c.isdigit() for c in t):  # no digit: hyphenated words, not a key
         return 0.0
     h = shannon_entropy(t)
     if h < 3.5:
@@ -83,6 +92,9 @@ SAFE_T = [
     "remember to push your branch", "ok thanks", "the meeting is in room B", "draft saved",
     "TIMEOUT = {d2}", "MAX_WORKERS = {d1}", "{w}.py — VS Code", "{w}.log", "{w}_{w}.json", "zsh — {w}",
     "bash — {w}", "Inbox — Mail", "{w}.py", "README.md", "Terminal", "# {w} settings", "Notes — {w}",
+    "Model number: {W}-{d4}B", "Model {W}{d3}", "SKU {d6}", "Invoice {d4}-{d5}", "Order #{d6}", "Part no. {W}-{d3}",
+    "Version {d2}.{d1}.{d1}", "ISBN: 978-{d1}-{d2}-{d6}-{d1}", "Tracking update {d2}", "Room {d3}",
+    "client = {w}(token=API_TOKEN, retries={d1})", "return {w}(key={w}_key, limit={d2})", "def {w}(token, size={d2}):",
     "Welcome to Ubuntu {d2}.04 LTS", "Preferred language: English", "Last updated {d2} days ago",
     "{w} = {w}_{w}({w})", "except Exception as e:", "LOG_LEVEL=info", "DEBUG=false", "PORT={d4}", "color: #{hex}", "width: {d3}px", "# TODO refactor {w}",
 ]
@@ -98,7 +110,7 @@ def _fill(t: str) -> str:
         first=random.choice(FIRST), last=random.choice(LAST), w=random.choice(WORDS), city=random.choice(CITIES),
         cc=" ".join(d(4) for _ in range(4)), ssn=f"{d(3)}-{d(2)}-{d(4)}", pp=random.choice("ABCXYZ") + d(8),
         dob=f"{random.randint(1, 12)}/{random.randint(1, 28)}/19{d(2)}", hex=_rand(6, "0123456789abcdef"),
-        d1=d(1), d2=d(2), d3=d(3), d4=d(4), d5=d(5), d6=d(6), d9=d(9), d10=d(10),
+        W=_rand(2, string.ascii_uppercase), d1=d(1), d2=d(2), d3=d(3), d4=d(4), d5=d(5), d6=d(6), d9=d(9), d10=d(10),
     )
 
 
@@ -133,7 +145,8 @@ def train(save: bool = True):
 
 @lru_cache(maxsize=1)
 def _model():
-    if MODEL_PATH.exists():
+    # retrain when the templates in this file changed since the model was saved
+    if MODEL_PATH.exists() and MODEL_PATH.stat().st_mtime >= Path(__file__).stat().st_mtime:
         import joblib
         return joblib.load(MODEL_PATH)
     return train()
@@ -153,7 +166,9 @@ def detect(items: list[OCRItem]) -> list[Detection]:
     for it, p in zip(kept, probs):
         label = classes[int(p.argmax())]
         conf = float(p.max())
-        if label != "safe" and conf >= LINE_THRESHOLD:
+        # A line with no value in it ("Pickup", "Cart $0.00") is UI text, not a secret.
+        has_value = len(it["text"].split()) > 1 and any(c.isdigit() for c in PRICE.sub("", it["text"]))
+        if label != "safe" and conf >= LINE_THRESHOLD and has_value and it["confidence"] >= MIN_OCR_CONF:
             out.append(Detection(
                 ocr_id=it["id"], start=0, end=len(it["text"]), category="sensitive_context",
                 label=label, score=round(conf * it["confidence"], 4), source="classifier",
