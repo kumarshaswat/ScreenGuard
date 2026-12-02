@@ -20,7 +20,12 @@ from schema import Box, Detection, Finding, OCRItem
 
 SEVERITY = {"safe": 0, "potentially_sensitive": 1, "sensitive": 2}
 SOURCE_PRIORITY = {"regex": 0, "ner": 1, "classifier": 2}
+CREDENTIALS = {"password", "access_token", "secret_key", "api_key", "credential"}
 SPECIFIC = ("regex", "ner")
+# Values with no spaces inside: if any part is a secret, hide all of it.
+WHOLE_TOKEN = {"aws_access_key", "aws_secret_key", "github_token", "slack_token", "api_key", "jwt", "bearer_token",
+               "password", "access_token", "secret_key", "credential", "connection_string", "email", "high_entropy_secret", "ip_address", "access_code"}
+LEFT_STOP, RIGHT_STOP = set(" \t=\"'“”<>(),;[]{}|"), set(" \t\"'“”<>(),;[]{}|")
 
 
 def span_box(item: OCRItem, start: int, end: int, pad: int = 2) -> Box:
@@ -37,6 +42,40 @@ def span_box(item: OCRItem, start: int, end: int, pad: int = 2) -> Box:
     sx1 = int(round(x1 + start * char_w)) - pad
     sx2 = int(round(x1 + end * char_w)) + pad
     return [max(x1 - pad, sx1), y1 - pad, min(x2 + pad, sx2), y2 + pad]
+
+
+def _whole_token(text: str, start: int, end: int) -> tuple[int, int]:
+    """Grow a span to the edges of its token, so a half-matched secret is never half visible."""
+    url = "://" in text[:end]  # ":" separates "password:value" but belongs inside a URL
+    while start > 0 and text[start - 1] not in LEFT_STOP and (url or text[start - 1] != ":"):
+        start -= 1
+    matched = end
+    while end < len(text) and text[end] not in RIGHT_STOP:
+        end += 1
+    while end > matched and text[end - 1] in ".:":  # sentence punctuation, never part of the match itself
+        end -= 1
+    return start, end
+
+
+def _is_masked(image, box) -> bool:
+    """True if the box shows one repeated glyph ("********"): already hidden, and OCR reads it as noise."""
+    import numpy as np
+    runs = _ink_runs(image, box, gap=0)
+    if len(runs) > 6 and abs((runs[0][1] - runs[0][0]) - (runs[1][1] - runs[1][0])) > 2:
+        runs = runs[1:]  # the edge of the "=" or ":" before the value
+    if len(runs) < 6:
+        return False
+    widths = [b - a for a, b in runs]
+    if max(widths) - min(widths) > 2:
+        return False
+    y1, y2 = max(0, box[1]), box[3]
+    rows = []
+    for a, b in runs:
+        crop = image[y1:y2, a:b]
+        gray = crop.mean(axis=2) if crop.ndim == 3 else crop.astype(float)
+        rows.append(gray.mean(axis=1))
+    base = np.mean(rows, axis=0)
+    return all(np.abs(r - base).mean() < 8 and np.corrcoef(r, base)[0, 1] > 0.97 for r in rows)
 
 
 def _ink_runs(image, box, gap: int) -> list[tuple[int, int]]:
@@ -207,16 +246,23 @@ def merge(items: list[OCRItem], detections: list[Detection], image=None) -> list
             start = min(d["start"] for d in g)
             end = max(d["end"] for d in g)
             best = _best(g)
+            if any(d["category"] in WHOLE_TOKEN for d in g):
+                start, end = _whole_token(item["text"], start, end)
             # Category from the most specific source; label = most severe in the group.
             cat_src = min(g, key=lambda d: (SOURCE_PRIORITY[d["source"]], -SEVERITY[d["label"]], -d["score"]))
             # Best score per source, then combine across sources.
             per_source: dict[str, float] = {}
             for d in g:
                 per_source[d["source"]] = max(per_source.get(d["source"], 0.0), d["score"])
+            box = refined_span_box(image, item, start, end) if image is not None else span_box(item, start, end)
+            # Only when OCR itself was unsure: never drop a value it could read.
+            if (image is not None and cat_src["category"] in CREDENTIALS and item["confidence"] < 0.5
+                    and _is_masked(image, box)):
+                continue
             findings.append(Finding(
                 id=len(findings),
                 text=item["text"][start:end],
-                box=refined_span_box(image, item, start, end) if image is not None else span_box(item, start, end),
+                box=box,
                 category=cat_src["category"],
                 label=best["label"],
                 score=_combine_scores(list(per_source.values())),

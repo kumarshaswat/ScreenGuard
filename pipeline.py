@@ -27,20 +27,22 @@ def analyze_detailed(image: np.ndarray, detectors=("regex", "ner", "classifier")
         items = ocr.extract_text(image)
     timings["ocr"] = time.perf_counter() - t0
 
-    detections = []
+    detections, errors = [], []
     for name in detectors:
         t = time.perf_counter()
         try:
             detections += DETECTORS[name].detect(items)
         except Exception as e:  # one broken detector should not kill the demo
             print(f"[pipeline] {name} failed: {e}")
+            errors.append(f"{name}: {e}")  # reported, so a failed check never looks like a clean one
         timings[name] = time.perf_counter() - t
 
     t = time.perf_counter()
     findings = merge.merge(items, detections, image=image)
     timings["merge"] = time.perf_counter() - t
     timings["total"] = time.perf_counter() - t0
-    return {"items": items, "detections": detections, "findings": findings, "timings": timings}
+    return {"items": items, "detections": detections, "findings": findings, "timings": timings,
+            "errors": errors}
 
 
 def analyze(image: np.ndarray) -> list[Finding]:

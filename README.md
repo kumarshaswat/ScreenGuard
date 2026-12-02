@@ -3,7 +3,7 @@
 Detects and redacts sensitive information in screenshots before they are shared.
 AI + Cybersecurity course project.
 
-    screenshot -> OCR -> regex + NER + classifier -> merge -> highlight/redact -> download
+    screenshot -> OCR -> regex + NER + classifier -> merge -> popup editor (only if flagged) -> redacted copy
 
 **Status:** working end-to-end pipeline (branch `sahas/ner-merge-eval`). Every module has a
 working baseline; owners can improve or replace theirs as long as the function names below stay the same.
@@ -14,6 +14,7 @@ working baseline; owners can improve or replace theirs as long as the function n
     source .venv/bin/activate        # Windows: .venv\Scripts\activate
     pip install -r requirements.txt
     python -m spacy download en_core_web_sm
+    python -m spacy download en_core_web_md
 
 Install the Tesseract OCR program too:
 
@@ -24,7 +25,9 @@ Install the Tesseract OCR program too:
 
 ## Run
 
-    streamlit run app.py                         # demo app
+    python app.py                                # background app in the menu bar / system tray
+    python app.py data/sahas_03.png              # open one image in the editor (demo backup)
+    python test_app.py                           # app checks
     python pipeline.py data/sahas_04.png         # print OCR text + findings for one image
     python evaluate.py --examples                # metrics on data/ (+ redacted examples in results/)
     python evaluate.py --data data/heldout --out results/heldout   # held-out set
@@ -32,6 +35,17 @@ Install the Tesseract OCR program too:
     python classifier.py                         # retrain the line classifier, print CV accuracy
 
 Set `SCREENGUARD_OCR=easyocr` to use EasyOCR instead of Tesseract.
+
+### Screenshot setup
+
+- **macOS:** press Cmd+Shift+5 → Options → Clipboard (or hold Control when taking a screenshot). Allow the
+  terminal under System Settings → Privacy & Security → Input Monitoring.
+- **Windows:** Win+Shift+S or Print Screen.
+
+A "Processing" status shows at the bottom of the screen. If nothing is flagged, it changes to "No sensitive
+information found" for 5 seconds. If something is flagged, the editor opens. Click a box to cycle none → blur → blackout, drag it to move it, or
+drag elsewhere to add one. Done copies the redacted image and saves it in `Pictures/ScreenGuard`. The unredacted
+image stays in RAM. If no popup appears, use "Check clipboard now" in the tray menu.
 
 ## How it works
 
@@ -41,10 +55,11 @@ Set `SCREENGUARD_OCR=easyocr` to use EasyOCR instead of Tesseract.
    - `regex_detector.py`: provider keys (AWS, GitHub, Slack, Stripe, Google, OpenAI), JWTs, private keys,
      connection strings, `KEY=value` / `password is ...` credentials, emails, phones, SSNs, credit cards
      (Luhn-checked), DOBs, IPs. Extends a secret across spaces OCR inserts inside long tokens.
-   - `ner.py`: spaCy `en_core_web_sm` on the whole screenshot's text rebuilt in reading order, mapped
-     back to OCR lines. Filters code/OCR noise; street-address pattern; context cues ("Name:", "Dear").
+   - `ner.py`: spaCy on the whole screenshot's text rebuilt in reading order, mapped back to OCR lines.
+     A person needs two models to agree (`en_core_web_sm` + `en_core_web_md`) or a cue ("Name:", "Hi,").
+     Organizations and places need a cue ("Company:", "Ships to"). Patterns for addresses and city + ZIP.
    - `classifier.py`: char n-gram TF-IDF + logistic regression line classifier trained on a synthetic
-     template corpus, plus a Shannon-entropy detector for random-looking tokens.
+     template corpus, plus a Shannon-entropy detector for random-looking tokens. Only flags lines that contain a value.
 3. **Merge** (`merge.py`): unions overlapping spans, keeps the most severe label and most specific
    category, combines scores, and maps spans to pixel boxes. Boxes are snapped to word positions measured
    from the image, so proportional fonts don't leave the edge of a secret readable.
@@ -61,11 +76,14 @@ and content, created after tuning and not used to change anything.
 | Dev | regex | 1.00 | 0.73 | 0.85 | 0.73 | 0.000 |
 | Dev | regex+ner | 1.00 | 1.00 | 1.00 | 1.00 | 0.000 |
 | Dev | all | 1.00 | 1.00 | 1.00 | 1.00 | 0.000 |
-| Held-out | regex | 1.00 | 0.60 | 0.75 | 0.60 | 0.000 |
-| Held-out | regex+ner | 0.88 | 0.93 | 0.90 | 0.93 | 0.000 |
-| Held-out | all | 0.78 | 0.93 | 0.85 | 0.93 | 0.056 |
+| Held-out | regex | 1.00 | 0.67 | 0.80 | 0.67 | 0.000 |
+| Held-out | regex+ner | 1.00 | 1.00 | 1.00 | 1.00 | 0.000 |
+| Held-out | all | 1.00 | 1.00 | 1.00 | 1.00 | 0.000 |
 
-About 0.27 s per image, almost all of it OCR. EasyOCR on the dev set: F1 0.88 at ~10 s per image.
+Measured on macOS, Tesseract 5.5. The held-out mistakes were known when the filters and newer rules were added,
+so the held-out set is no longer independent; `results/` still has the earlier run.
+
+About 0.2 s for these small images and 2-3 s for a full Retina window, almost all of it OCR. EasyOCR on the dev set: F1 0.88 at ~10 s per image.
 Full tables, per-image misses and false positives: `results/`.
 
 ## Tasks
@@ -78,7 +96,7 @@ Full tables, per-image misses and false positives: `results/`.
 | 4 | NER model | `ner.py` | Sahas |
 | 5 | Text classifier | `classifier.py` | Mohammad |
 | 6 | Merging | `merge.py` | Sahas |
-| 7 | Streamlit app + connecting parts | `app.py`, `pipeline.py` | Shaz |
+| 7 | Desktop app + connecting parts | `app.py`, `pipeline.py` | Shaz |
 | 8 | Test dataset | `data/` | everyone (Sahas: `sahas_*`) |
 | 9 | Evaluation | `evaluate.py` | Sahas |
 
